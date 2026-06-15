@@ -1,0 +1,13 @@
+{
+  "name": "car-analytics-dashboard",
+  "version": "1.0.0",
+  "description": "Full-stack Car Analytics Dashboard with K-Means clustering and real-time updates",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

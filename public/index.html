@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Analytics Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <h1>🚗 Car Analytics Dashboard</h1>
+    <div class="header-right">
+      <span id="lastUpdated" class="last-updated">Loading...</span>
+      <span id="connectionStatus" class="status status-connecting">Connecting...</span>
+      <button id="refreshBtn" class="refresh-btn">Refresh Now</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SUMMARY CARDS -->
+    <section class="cards-grid">
+      <div class="card">
+        <div class="card-label">Total Vehicles</div>
+        <div class="card-value" id="totalVehicles">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Average Price</div>
+        <div class="card-value" id="avgPrice">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Average Mileage</div>
+        <div class="card-value" id="avgMileage">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Average Engine Size</div>
+        <div class="card-value" id="avgEngineSize">-</div>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters-panel">
+      <h2>Search &amp; Filter</h2>
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="filterBrand">Brand</label>
+          <select id="filterBrand">
+            <option value="">All Brands</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterFuelType">Fuel Type</label>
+          <select id="filterFuelType">
+            <option value="">All Fuel Types</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="Electric">Electric</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Price Range (₹)</label>
+          <div class="range-inputs">
+            <input type="number" id="filterMinPrice" placeholder="Min" min="0" />
+            <span>-</span>
+            <input type="number" id="filterMaxPrice" placeholder="Max" min="0" />
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Mileage Range (km)</label>
+          <div class="range-inputs">
+            <input type="number" id="filterMinMileage" placeholder="Min" min="0" />
+            <span>-</span>
+            <input type="number" id="filterMaxMileage" placeholder="Max" min="0" />
+          </div>
+        </div>
+
+        <div class="filter-group filter-actions">
+          <button id="applyFiltersBtn" class="apply-btn">Apply Filters</button>
+          <button id="clearFiltersBtn" class="clear-btn">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Price Distribution</h3>
+        <canvas id="priceHistogramChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Mileage vs Price</h3>
+        <canvas id="mileagePriceScatterChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Fuel Type Distribution</h3>
+        <canvas id="fuelPieChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Vehicle Age Distribution</h3>
+        <canvas id="ageBarChart"></canvas>
+      </div>
+    </section>
+
+    <!-- CLUSTERING -->
+    <section class="clustering-panel">
+      <h2>K-Means Vehicle Segments</h2>
+      <p class="section-subtitle">
+        Vehicles are automatically grouped into segments based on price, mileage,
+        engine size, and age. Clusters are retrained whenever new data arrives.
+      </p>
+      <div id="clusterStatsGrid" class="cluster-stats-grid"></div>
+      <div class="chart-card">
+        <h3>Clusters: Price vs Mileage</h3>
+        <canvas id="clusterScatterChart"></canvas>
+      </div>
+    </section>
+
+    <!-- VEHICLE TABLE -->
+    <section class="table-panel">
+      <h2>Vehicle Listings</h2>
+      <div class="table-wrapper">
+        <table id="vehicleTable">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Fuel Type</th>
+              <th>Year</th>
+              <th>Age</th>
+              <th>Price (₹)</th>
+              <th>Mileage (km)</th>
+              <th>Engine Size (L)</th>
+              <th>Cluster</th>
+            </tr>
+          </thead>
+          <tbody id="vehicleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
